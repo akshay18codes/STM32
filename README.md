@@ -1,6 +1,6 @@
 # STM32 Handwritten Digit Recognition
 
-This project implements a real-time **Handwritten Digit Recognizer** on an **STM32F429 Discovery Board**. It leverages the **X-CUBE-AI** expansion pack to deploy a neural network trained on the **MNIST dataset** directly onto the microcontroller's "bare-metal" environment.
+This project implements a real-time **Handwritten Digit Recognizer** on an **STM32F429 Discovery Board**. It uses the **X-CUBE-AI** expansion pack to deploy a neural network trained on the **MNIST dataset** directly onto the microcontroller's "bare-metal" environment.
 
 ## Overview
 
@@ -39,14 +39,7 @@ Because the LCD drawing area ( pixels) is much larger than the AI input (), a cu
 
 ### 3. Memory Management
 
-The LCD frame buffer is located in the external SDRAM to free up internal SRAM for the AI activations and heap requirements. The **CRC peripheral** is enabled as a requirement for the X-CUBE-AI runtime to validate the model's integrity.
-
-## Project Structure
-
-* `/Core/Src/main.c`: Main application logic and state machine.
-* `/Core/Src/syscalls.c`: UART redirection for `printf` debugging.
-* `/X-CUBE-AI/App`: Auto-generated AI inference files and model weights.
-* `digit_recognition.h`: Header for AI input/output buffer definitions.
+The LCD frame buffer is located in the external SDRAM, freeing up internal SRAM for AI activations and heap requirements. The **CRC peripheral** is enabled as a requirement for the X-CUBE-AI runtime to validate the model's integrity.
 
 ## Usage
 
